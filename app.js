@@ -195,17 +195,24 @@
 
     const info = document.createElement('div');
     info.className = 'img-info';
+    const nameRow = document.createElement('div');
+    nameRow.className = 'name-row';
     const name = document.createElement('span');
     name.className = 'file-name';
     name.textContent = entry.name;
     name.title = entry.name;
+    const badge = document.createElement('span');
+    badge.className = 'img-badge';
+    badge.textContent = '결과';
+    badge.hidden = true;
+    nameRow.append(name, badge);
     const dims = document.createElement('span');
     dims.className = 'img-dims';
     dims.textContent = `${entry.width}×${entry.height} · ${fmtBytes(entry.file.size)}`;
     const result = document.createElement('span');
     result.className = 'img-result pending';
     result.textContent = '대기 중';
-    info.append(name, dims, result);
+    info.append(nameRow, dims, result);
 
     const actions = document.createElement('div');
     actions.className = 'img-actions';
@@ -227,7 +234,7 @@
     body.append(thumb, info, actions);
     li.appendChild(body);
 
-    entry.el = { li, thumb, img: timg, dims, result, dl, del };
+    entry.el = { li, thumb, img: timg, dims, result, dl, del, badge };
     return li;
   }
 
@@ -276,12 +283,7 @@
     if (entry.thumbUrlResult) URL.revokeObjectURL(entry.thumbUrlResult);
     entry.thumbUrlResult = result.url;
     img.src = result.url;
-    if (!thumb.querySelector('.badge')) {
-      const badge = document.createElement('span');
-      badge.className = 'badge';
-      badge.textContent = '결과';
-      thumb.appendChild(badge);
-    }
+    entry.el.badge.hidden = false;
     thumb.disabled = false;
     dl.disabled = false;
     entry.error = null;
@@ -293,6 +295,7 @@
     entry.el.result.className = 'img-result';
     entry.el.result.textContent = message;
     entry.el.dl.disabled = true;
+    entry.el.badge.hidden = true;
   }
 
   // ---------------------------------------------------------------- processing
