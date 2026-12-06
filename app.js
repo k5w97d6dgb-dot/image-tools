@@ -64,7 +64,7 @@
   };
   const fmtPct = (ratio) => {
     const v = Math.round(ratio * 100);
-    return `${v > 0 ? '-' : v < 0 ? '+' : ''}${Math.abs(v)}%`;
+    return `${v < 0 ? '-' : v > 0 ? '+' : ''}${Math.abs(v)}%`;
   };
   const sanitizeName = (name) => name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]+/g, '-').trim() || 'image';
   const extFor = (mime) => (mime === 'image/jpeg' ? 'jpg' : mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'img');
