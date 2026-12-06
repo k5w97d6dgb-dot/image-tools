@@ -516,6 +516,7 @@ input[type="range"]:disabled { opacity: .45; cursor: not-allowed; }
 .summary-item .k { font-size: .74rem; font-weight: 700; color: var(--text-faint); }
 .summary-item .v { font-size: clamp(.95rem, 2.4vw, 1.12rem); font-weight: 800; font-variant-numeric: tabular-nums; }
 .summary-item .v.save { color: var(--ok); }
+.summary-item .v.save.up { color: var(--warn); }
 .summary[hidden] { display: none; }
 
 /* ---------- lightbox ---------- */

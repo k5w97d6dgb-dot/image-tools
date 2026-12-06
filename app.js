@@ -452,6 +452,7 @@
       els.sumBefore.textContent = fmtBytes(before);
       els.sumAfter.textContent = fmtBytes(after);
       els.sumSave.textContent = ratio === 0 ? '변화 없음' : `${fmtPct(ratio)} (${fmtBytes(Math.abs(before - after))} ${before >= after ? '절감' : '증가'})`;
+      els.sumSave.classList.toggle('up', ratio > 0);
       els.summary.hidden = false;
       els.zipBtn.hidden = done < 2;
       setStatus(
