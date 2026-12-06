@@ -265,7 +265,12 @@
     const a = document.createElement('span'); a.className = 'after'; a.textContent = fmtBytes(after);
     const d = document.createElement('span');
     d.className = `delta ${ratio <= 0 ? 'down' : 'up'}`;
-    d.textContent = fmtBytes(after) === fmtBytes(before) && ratio === 0 ? '동일' : fmtPct(ratio);
+    if (result.kept) {
+      d.textContent = '원본 유지';
+      d.title = '다시 저장하면 용량이 커져서 원본 파일을 그대로 제공합니다.';
+    } else {
+      d.textContent = fmtBytes(after) === fmtBytes(before) && ratio === 0 ? '동일' : fmtPct(ratio);
+    }
     resultEl.append(b, arrow, a, d);
 
     if (entry.thumbUrlResult) URL.revokeObjectURL(entry.thumbUrlResult);
@@ -368,6 +373,23 @@
 
     const base = sanitizeName(entry.name);
     const filename = `${base}-${tw}x${th}.${extFor(actualMime)}`;
+
+    // 같은 형식·같은 크기인데 다시 저장한 결과가 더 크다면 원본을 그대로 씁니다.
+    // (이미 최적화된 PNG·JPG를 다시 인코딩해 용량이 늘어나는 것을 막습니다.)
+    const sameFormat = (entry.file.type || '').toLowerCase() === actualMime;
+    const sameSize = tw === entry.width && th === entry.height;
+    if (sameFormat && sameSize && blob.size >= entry.file.size) {
+      return {
+        blob: entry.file,
+        mime: actualMime,
+        width: tw,
+        height: th,
+        filename,
+        url: URL.createObjectURL(entry.file),
+        kept: true
+      };
+    }
+
     return {
       blob,
       mime: actualMime,
