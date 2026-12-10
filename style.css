@@ -541,3 +541,26 @@ input[type="range"]:disabled { opacity: .45; cursor: not-allowed; }
   .img-info { flex-basis: calc(100% - 78px); }
   .img-actions { width: 100%; justify-content: flex-end; }
 }
+
+/* ---------- 다른 무료 도구 ---------- */
+.more-tools { padding: 2.6rem 0 2.4rem; border-top: 1px solid var(--border); background: var(--bg-soft); }
+.more-tools h2 { margin: 0 0 .35rem; font-size: 1.15rem; letter-spacing: -.01em; }
+.more-tools-lead { margin: 0 0 1.1rem; font-size: .88rem; color: var(--text-dim); }
+.tool-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+.tool-card {
+  display: flex; flex-direction: column; gap: .32rem; height: 100%;
+  padding: .9rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg-elev); color: inherit; text-decoration: none; box-shadow: var(--shadow-sm);
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.tool-card:hover, .tool-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+.tool-mark {
+  align-self: flex-start; padding: .1rem .45rem; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent-text);
+  font-size: .72rem; font-weight: 800; letter-spacing: .02em;
+}
+.tool-name { font-size: .95rem; font-weight: 700; }
+.tool-desc { font-size: .78rem; line-height: 1.45; color: var(--text-faint); }
+@media (max-width: 860px) { .tool-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .tool-cards { grid-template-columns: 1fr; } }
+
